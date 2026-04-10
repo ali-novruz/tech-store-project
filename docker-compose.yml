@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:latest
+    container_name: tech-store-db
+    restart: always
+    environment:
+      POSTGRES_DB: tech_store
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: mysecretpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      # Bu sətir sayəsində bazanız hər kəsdə eyni datalarla açılacaq
+      - ./tech_store_dump.sql:/docker-entrypoint-initdb.d/init.sql
+      # Dataların itməməsi üçün (local storage)
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
